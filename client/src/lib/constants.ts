@@ -69,3 +69,14 @@ export const PAGE_TRANSITION = {
 export const COLD_START_SOLVES = 20; // 02 §1 cold start threshold
 export const LEDGER_SPARK_WIDTH = 56;
 export const LEDGER_SPARK_HEIGHT = 16;
+
+// Codeforces rank tiers (D-PD-2). minRating is inclusive; checked top-down.
+export const RANK_TIERS = [
+  { minRating: 2400, color: '#ff0000' },
+  { minRating: 2100, color: '#ff8c00' },
+  { minRating: 1900, color: '#aa00aa' },
+  { minRating: 1600, color: '#0000ff' },
+  { minRating: 1400, color: '#03a89e' },
+  { minRating: 1200, color: '#008000' },
+  { minRating: 0, color: '#808080' },
+] as const;

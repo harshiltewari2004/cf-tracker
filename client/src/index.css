@@ -22,7 +22,9 @@
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 84% 4.9%;
-    --brand: 243 75% 59%;
+    --brand: 203 73% 46%;
+    --pending: 44 99% 48%;
+    --pending-foreground: 42 100% 27%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -66,5 +68,30 @@
   }
   h1, h2, h3 {
     letter-spacing: -0.011em;
+  }
+}
+
+/* CF Tracker v2 theme (D-PD-1) */
+@layer components {
+  .card-lift {
+    @apply transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md;
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, #c2272d 0 33.33%, #f5b301 33.33% 66.66%, #1f8acb 66.66% 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

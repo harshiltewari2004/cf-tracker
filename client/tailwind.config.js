@@ -8,8 +8,8 @@ export default {
   theme: {
   	extend: {
 		fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-		 mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        sans: ['Geist', 'system-ui', '-apple-system', 'sans-serif'],
+		 mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },
   		borderRadius: {
   			lg: 'var(--radius)',
@@ -20,6 +20,7 @@ export default {
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
 			brand: 'hsl(var(--brand) / <alpha-value>)',
+			pending: { DEFAULT: 'hsl(var(--pending) / <alpha-value>)', foreground: 'hsl(var(--pending-foreground) / <alpha-value>)' },
   			card: {
   				DEFAULT: 'hsl(var(--card))',
   				foreground: 'hsl(var(--card-foreground))'
