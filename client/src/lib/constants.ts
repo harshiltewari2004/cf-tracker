@@ -80,3 +80,10 @@ export const RANK_TIERS = [
   { minRating: 1200, color: '#008000' },
   { minRating: 0, color: '#808080' },
 ] as const;
+
+// Motion (D-PD-3) — 05 §8: transitions, not decoration
+export const MOTION_EASE = [0.16, 1, 0.3, 1] as const;
+export const MOTION_ENTER_S = 0.24;
+export const MOTION_STAGGER_S = 0.06;
+export const MOTION_ENTER_OFFSET_PX = 8;
+export const MOTION_POP = { type: 'spring', stiffness: 500, damping: 18 } as const;

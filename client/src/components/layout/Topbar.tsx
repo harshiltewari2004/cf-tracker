@@ -1,5 +1,5 @@
-import { useAuthStore } from "@/stores/authStore";
-import { IngestStatusBanner } from "@/components/shared/IngestStatusBanner";
+import { useAuthStore } from '@/stores/authStore';
+import { IngestStatusBanner } from '@/components/shared/IngestStatusBanner';
 
 const getInitials = (name?: string) =>
   (name ?? '')
@@ -9,11 +9,11 @@ const getInitials = (name?: string) =>
     .map((part) => part[0]?.toUpperCase() ?? '')
     .join('') || '?';
 
+// Logout lives in Settings only (D-PD-3)
 export const Topbar = () => {
   const user = useAuthStore((s) => s.user);
-  const logout = useAuthStore((s) => s.logout);
 
-   return (
+  return (
     <header className="flex h-14 items-center justify-between border-b border-slate-200 bg-white px-6">
       <IngestStatusBanner />
       <div className="flex items-center gap-3">
@@ -21,13 +21,6 @@ export const Topbar = () => {
           {getInitials(user?.name)}
         </div>
         <span className="text-sm font-semibold text-slate-900">{user?.name}</span>
-        <span className="h-4 w-px bg-slate-200" />
-        <button
-          onClick={() => void logout()}
-          className="text-sm text-slate-500 hover:text-slate-900"
-        >
-          Logout
-        </button>
       </div>
     </header>
   );
