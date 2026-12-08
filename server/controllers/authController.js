@@ -51,7 +51,7 @@ export const login = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      data: authService.toAuthUser(user),
+      data: { ...authService.toAuthUser(user), cf: await authService.getCFSummary(user._id) },
     });
   } catch (err) {
     next(err);
@@ -81,7 +81,7 @@ export const me = async (req, res, next) => {
     }
     res.status(200).json({
       success: true,
-      data: authService.toAuthUser(user),
+      data: { ...authService.toAuthUser(user), cf: await authService.getCFSummary(user._id) },
     });
   } catch (err) {
     next(err);

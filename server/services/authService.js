@@ -1,3 +1,4 @@
+import CFProfile from "../models/CFProfile.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
@@ -44,3 +45,16 @@ export const toAuthUser = (user) => ({
   email: user.email,
   onboardingCompleted: user.onboardingCompleted,
 });
+
+// D-PD-4: header shows handle + last sync. Read-only; never triggers a sync (04 §14)
+export const getCFSummary = async (userId) => {
+  const profile = await CFProfile.findOne({ user: userId })
+    .select("handle currentRating lastSyncedAt")
+    .lean();
+  if (!profile) return null;
+  return {
+    handle: profile.handle,
+    currentRating: profile.currentRating ?? null,
+    lastSyncedAt: profile.lastSyncedAt ?? null,
+  };
+};

@@ -3,6 +3,7 @@ export interface User {
   name: string;
   email: string;
   onboardingCompleted: boolean;
+  cf?: { handle: string; currentRating: number | null; lastSyncedAt: string | null } | null;
   onBoardingStep: number;
   coldStartComplete: boolean;
 }

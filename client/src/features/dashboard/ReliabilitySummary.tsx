@@ -1,5 +1,8 @@
 import { useReliability } from '@/hooks/useReliability';
+import { AlertTriangle } from 'lucide-react';
+
 import { Skeleton } from '@/components/ui/skeleton';
+import { EmptyState } from '@/components/shared/EmptyState';
 import { RELIABILITY_WINDOW, RELIABILITY_TARGET } from '@/lib/constants';
 
 const ReliabilityBar = ({ label, count }: { label: string; count: number }) => (
@@ -20,7 +23,7 @@ const ReliabilityBar = ({ label, count }: { label: string; count: number }) => (
 );
 
 export const ReliabilitySummary = () => {
-  const { data, isLoading, isError } = useReliability();
+  const { data, isLoading, isError, refetch } = useReliability();
 
   if (isLoading)
   return (
@@ -36,7 +39,15 @@ export const ReliabilitySummary = () => {
       </div>
     </div>
   );
-  if (isError) return <p className="text-sm text-red-600">Couldn't load reliability.</p>;
+  if (isError)
+    return (
+      <EmptyState
+        icon={AlertTriangle}
+        title="Couldn't load reliability"
+        description="Check your connection and try again."
+        action={{ label: 'Retry', onClick: () => void refetch() }}
+      />
+    );
   if (!data || data.totalReal === 0)
     return (
       <div className="rounded-2xl border bg-white p-6">

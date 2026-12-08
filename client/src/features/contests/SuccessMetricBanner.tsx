@@ -1,9 +1,12 @@
 import { useReliability } from '@/hooks/useReliability';
+import { AlertTriangle } from 'lucide-react';
+
 import { Skeleton } from '@/components/ui/skeleton';
+import { EmptyState } from '@/components/shared/EmptyState';
 import { RELIABILITY_TARGET, RELIABILITY_WINDOW } from '@/lib/constants';
 
 export const SuccessMetricBanner = () => {
-  const { data: reliability, isLoading, isError } = useReliability();
+  const { data: reliability, isLoading, isError, refetch } = useReliability();
 
   if (isLoading)
   return (
@@ -20,8 +23,16 @@ export const SuccessMetricBanner = () => {
       </div>
     </div>
   );
+  // D-PD-4: the banner owns the reliability error on /contests; ReliabilityBreakdown stays silent
   if (isError || !reliability)
-    return <p className="text-sm text-red-600">Couldn't load reliability data.</p>;
+    return (
+      <EmptyState
+        icon={AlertTriangle}
+        title="Couldn't load reliability"
+        description="Check your connection and try again."
+        action={{ label: 'Retry', onClick: () => void refetch() }}
+      />
+    );
 
   const { aReliableCount, bReliableCount, last6Contests } = reliability;
   const windowSize = Math.min(last6Contests.length, RELIABILITY_WINDOW);
@@ -44,7 +55,7 @@ export const SuccessMetricBanner = () => {
         <h2 className="font-semibold">Div 2 Reliability</h2>
         <span
           className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-            isReliable ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-600'
+            isReliable ? 'bg-green-100 text-green-700' : 'bg-pending/15 text-pending-foreground'
           }`}
         >
           {isReliable ? 'Reliable' : 'In progress'}

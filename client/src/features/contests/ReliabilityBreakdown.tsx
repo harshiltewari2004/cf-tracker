@@ -13,8 +13,8 @@ export const ReliabilityBreakdown = () => {
       <Skeleton className="h-24 w-full" />
     </div>
   );
-  if (isError || !reliability)
-    return <p className="text-sm text-red-600">Couldn't load reliability data.</p>;
+  // Banner above owns the error + Retry (D-PD-4)
+  if (isError || !reliability) return null;
 
   const { last6Contests } = reliability;
 
